@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eunsun's Profile - Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 스무스 스크롤 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+        }
+
+        /* 네비게이션 활성 상태 */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #ef4444;
+        }
+
+        .nav-link.active {
+            color: #ef4444;
+        }
+
+        /* 카드 호버 효과 */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* 그라데이션 텍스트 */
+        .gradient-text {
+            background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 액센트 색상 */
+        .accent-red {
+            background-color: #ef4444;
+        }
+
+        /* 애니메이션 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* 태그 스타일 */
+        .tag {
+            display: inline-block;
+            background: #fecaca;
+            color: #991b1b;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tag.active {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* 버튼 스타일 */
+        .btn-primary {
+            background: #ef4444;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #dc2626;
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #ef4444;
+            border: 2px solid #ef4444;
+            padding: 10px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #fef2f2;
+        }
+    </style>
+</head>
+<body class="text-gray-900 font-sans">
+    <!-- 네비게이션 헤더 -->
+    <header class="fixed top-0 w-full bg-white bg-opacity-95 backdrop-blur-md shadow-sm z-50">
+        <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="text-3xl font-bold gradient-text">
+                EP
+            </div>
+
+            <div class="hidden md:flex gap-8">
+                <a href="#home" class="nav-link active scroll-link">Home</a>
+                <a href="#about" class="nav-link scroll-link">About</a>
+                <a href="#skills" class="nav-link scroll-link">Skills</a>
+                <a href="#projects" class="nav-link scroll-link">Projects</a>
+                <a href="#contact" class="nav-link scroll-link">Contact</a>
+            </div>
+
+            <!-- 모바일 메뉴 버튼 -->
+            <button class="md:hidden text-gray-900" id="menuBtn">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- 모바일 메뉴 -->
+    <div class="hidden md:hidden fixed top-16 left-0 right-0 bg-white z-40 shadow-lg" id="mobileMenu">
+        <div class="flex flex-col gap-4 p-6">
+            <a href="#home" class="scroll-link text-gray-900 font-medium hover:text-red-500">Home</a>
+            <a href="#about" class="scroll-link text-gray-900 font-medium hover:text-red-500">About</a>
+            <a href="#skills" class="scroll-link text-gray-900 font-medium hover:text-red-500">Skills</a>
+            <a href="#projects" class="scroll-link text-gray-900 font-medium hover:text-red-500">Projects</a>
+            <a href="#contact" class="scroll-link text-gray-900 font-medium hover:text-red-500">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6 bg-gradient-to-br from-white via-gray-50 to-gray-100">
+        <div class="text-center max-w-4xl">
+            <div class="mb-8 fade-in-up">
+                <div class="w-32 h-32 rounded-full mx-auto mb-8 bg-gradient-to-br from-red-400 to-orange-400 p-1 shadow-lg">
+                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-5xl">
+                        👨‍💻
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 fade-in-up text-gray-900" style="animation-delay: 0.1s">
+                <span class="gradient-text">Eunsun Park</span>
+            </h1>
+
+            <p class="text-xl md:text-2xl text-gray-600 mb-8 fade-in-up" style="animation-delay: 0.2s">
+                Full Stack Developer & Student
+            </p>
+
+            <p class="text-lg text-gray-600 mb-12 max-w-2xl mx-auto fade-in-up" style="animation-delay: 0.3s">
+                웹 개발에 열정적이고 새로운 기술을 배우는 것을 좋아합니다.
+                모던하고 사용자 친화적인 웹 애플리케이션을 만드는 데 집중하고 있습니다.
+            </p>
+
+            <div class="flex gap-4 justify-center flex-wrap fade-in-up" style="animation-delay: 0.4s">
+                <a href="#projects" class="scroll-link btn-primary">
+                    포트폴리오 보기
+                </a>
+                <a href="#contact" class="scroll-link btn-secondary">
+                    연락하기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center text-gray-900">
+                <span class="gradient-text">About Me</span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        안녕하세요! 저는 웹 개발을 사랑하는 개발자입니다.
+                        프론트엔드부터 백엔드까지 다양한 기술을 배우고 있으며,
+                        사용자 중심의 솔루션을 제공하는 것에 집중합니다.
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        매일 새로운 문제를 해결하고, 효율적인 코드를 작성하기 위해 노력합니다.
+                        협업과 소통을 중요하게 생각하며, 함께 성장하는 것을 믿습니다.
+                    </p>
+                </div>
+
+                <div class="card-hover p-8 border border-gray-200">
+                    <h3 class="text-2xl font-bold mb-6 text-gray-900">Quick Info</h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li><span class="text-red-500 font-semibold">위치:</span> Seoul, Korea</li>
+                        <li><span class="text-red-500 font-semibold">경험:</span> 2+ Years</li>
+                        <li><span class="text-red-500 font-semibold">상태:</span> 새로운 기회 찾는 중</li>
+                        <li><span class="text-red-500 font-semibold">관심사:</span> Web Development, AI, Open Source</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center text-gray-900">
+                <span class="gradient-text">Skills & Technologies</span>
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Frontend -->
+                <div class="card-hover p-8 border border-gray-200">
+                    <h3 class="text-xl font-bold mb-6 text-gray-900">Frontend</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div class="card-hover p-8 border border-gray-200">
+                    <h3 class="text-xl font-bold mb-6 text-gray-900">Backend</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="tag">Python</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Express</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">MongoDB</span>
+                    </div>
+                </div>
+
+                <!-- Tools & Others -->
+                <div class="card-hover p-8 border border-gray-200">
+                    <h3 class="text-xl font-bold mb-6 text-gray-900">Tools & Others</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="tag">Git</span>
+                        <span class="tag">VS Code</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">REST API</span>
+                        <span class="tag">AWS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center text-gray-900">
+                <span class="gradient-text">Projects</span>
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="card-hover border border-gray-200 overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                        <span class="text-6xl">🌐</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-900">Portfolio Website</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            개인 포트폴리오 웹사이트. React와 Tailwind CSS를 사용하여 모던한 디자인으로 제작했습니다.
+                        </p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="tag active">React</span>
+                            <span class="tag">Tailwind</span>
+                        </div>
+                        <a href="#" class="text-red-500 hover:text-red-600 font-semibold text-sm">
+                            자세히 보기 →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="card-hover border border-gray-200 overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                        <span class="text-6xl">📱</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-900">Todo App</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            할일 관리 애플리케이션. 로컬 스토리지를 활용하여 데이터를 저장하고 관리합니다.
+                        </p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="tag active">JavaScript</span>
+                            <span class="tag">CSS3</span>
+                        </div>
+                        <a href="#" class="text-red-500 hover:text-red-600 font-semibold text-sm">
+                            자세히 보기 →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="card-hover border border-gray-200 overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                        <span class="text-6xl">🔌</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-900">Weather API</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            날씨 정보 조회 애플리케이션. REST API를 활용하여 실시간 날씨 데이터를 표시합니다.
+                        </p>
+                        <div class="flex gap-2 flex-wrap mb-4">
+                            <span class="tag active">Node.js</span>
+                            <span class="tag">API</span>
+                        </div>
+                        <a href="#" class="text-red-500 hover:text-red-600 font-semibold text-sm">
+                            자세히 보기 →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-gray-50">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-12 text-gray-900">
+                <span class="gradient-text">Get In Touch</span>
+            </h2>
+
+            <p class="text-gray-600 text-lg mb-16">
+                프로젝트 협업, 질문, 또는 피드백이 있으신가요?
+                아래의 연락 방법들을 통해 저에게 연락해주세요!
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <a href="mailto:example@email.com" class="card-hover p-8 border border-gray-200 hover:border-red-300">
+                    <div class="text-4xl mb-4">✉️</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">Email</h3>
+                    <p class="text-gray-600">example@email.com</p>
+                </a>
+
+                <a href="https://github.com" target="_blank" class="card-hover p-8 border border-gray-200 hover:border-red-300">
+                    <div class="text-4xl mb-4">💻</div>
+                    <h3 class="text-xl font-bold mb-2 text-gray-900">GitHub</h3>
+                    <p class="text-gray-600">github.com/yourprofile</p>
+                </a>
+            </div>
+
+            <div class="flex gap-8 justify-center">
+                <a href="https://linkedin.com" target="_blank" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-xl hover:bg-red-50 transition border border-gray-200">
+                    💼
+                </a>
+                <a href="https://twitter.com" target="_blank" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-xl hover:bg-red-50 transition border border-gray-200">
+                    𝕏
+                </a>
+                <a href="https://instagram.com" target="_blank" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-xl hover:bg-red-50 transition border border-gray-200">
+                    📷
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-gray-200 bg-white">
+        <div class="max-w-4xl mx-auto text-center text-gray-500">
+            <p>&copy; 2024 Eunsun Park. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 네비게이션 메뉴 토글
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 스크롤 링크 처리 및 네비게이션 활성화
+        const scrollLinks = document.querySelectorAll('.scroll-link');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        scrollLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // 스크롤 시 네비게이션 하이라이트
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+
+                if (window.scrollY >= sectionTop - 200 && window.scrollY < sectionTop + sectionHeight - 200) {
+                    const sectionId = section.getAttribute('id');
+
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
